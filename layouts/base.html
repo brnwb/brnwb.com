@@ -3,13 +3,13 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><%= it.siteTitle === it.title ? it.title : `${it.title} | ${it.siteTitle}` %></title>
-    <meta name="description" content="<%= it.summary %>">
+    <title>{{.Title}}{{if ne .Title "Brian Webb"}} | Brian Webb{{end}}</title>
+    <meta name="description" content="{{.Summary}}">
     <link rel="stylesheet" href="/style.css">
   </head>
   <body>
     <main>
-      <%~ it.body %>
+      {{if .IsPost}}{{template "post.html" .}}{{else}}{{template "index.html" .}}{{end}}
     </main>
 
     <footer>

@@ -1,0 +1,13 @@
+{{.Content}}{{if .Posts}}
+  <section>
+    <h2>Posts</h2>
+    <ul class="post-list">
+      {{range .Posts}}
+        <li>
+          <time datetime="{{.Date}}">{{.DisplayDate}}</time>
+          <a href="/posts/{{.Slug}}/">{{.Title}}</a>
+        </li>
+      {{end}}
+    </ul>
+  </section>
+{{end -}}

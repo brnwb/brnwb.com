@@ -24,16 +24,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Deno
-        uses: denoland/setup-deno@v2
+      - name: Setup Go
+        uses: actions/setup-go@v6
         with:
-          deno-version: v2.x
+          go-version-file: go.mod
 
-      - name: Check
-        run: deno check --frozen scripts/build.ts scripts/dev.ts
+      - name: Test
+        run: go test ./...
 
       - name: Build site
-        run: deno run --frozen --allow-read --allow-write --allow-env=NODE_DEBUG_NATIVE,NODE_DISABLE_COMPILE_CACHE,NODE_COMPILE_CACHE_PORTABLE,NODE_COMPILE_CACHE scripts/build.ts
+        run: go run . build
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

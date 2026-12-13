@@ -1,31 +1,36 @@
 # brnwb.com
 
 Personal blog site at [www.brnwb.com](https://www.brnwb.com), built with a small
-Deno static site generator and deployed to GitHub Pages.
+Go static site generator and deployed to GitHub Pages.
 
 ## Local development
 
-Run the local dev server:
+With Go 1.25 or newer installed, start the local dev server:
 
 ```bash
-deno task dev
+go run . dev
 ```
 
 This builds from `content/`, `layouts/`, and `static/` into `html/`, serves on
 port `8080`, and reloads the browser after rebuilds.
 
-Content is written in Djot with YAML frontmatter. Page chrome lives in Eta
-templates.
+Content is written in Djot with YAML frontmatter. Page chrome lives in Go
+`html/template` layouts. Add posts as `content/posts/YYYY-MM-DD-slug.dj`.
+Each document needs a YAML `title`. Posts may override `date` and `slug`,
+set a `summary`, or use `draft: true` to skip publication.
+
+Use an explicit Djot ID such as `{#about}` on the line before a heading
+when the anchor needs to stay stable.
 
 ## Build
 
 Create a production build:
 
 ```bash
-deno task build
+go run . build
 ```
 
-Output is written to `html/`.
+Each build replaces `html/`. Run `go test ./...` to check the generator.
 
 ## Content License
 
