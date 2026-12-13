@@ -2,7 +2,7 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 if ! command -v go >/dev/null; then
-  echo "Install Go 1.25 or newer and rerun .agents/setup." >&2
+  echo "Install Go 1.27.5 or newer and rerun .agents/setup." >&2
   exit 1
 fi
 go version

@@ -5,7 +5,7 @@ Go static site generator and deployed to GitHub Pages.
 
 ## Local development
 
-With Go 1.25 or newer installed, start the local dev server:
+With Go 1.27.5 or newer installed, start the local dev server:
 
 ```bash
 go run . dev
